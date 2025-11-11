@@ -6,8 +6,7 @@
     "scripts": {
         "start": "ts-node provider.ts",
         "build": "tsc",
-        "serve": "node dist/provider.js",
-        "client": "ts-node client.ts"
+        "serve": "node dist/provider.js"
     },
     "dependencies": {
         "uuid": "^9.0.1",

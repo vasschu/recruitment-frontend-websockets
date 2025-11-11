@@ -40,9 +40,12 @@ You must provide a minimal frontend application that:
 ## **How to Start**
 
 1. You will find the upstream provider in the `/upstream-provider` directory.  
-2. Run `npm install` and then `npm start` inside that directory to start the provider.  
-3. You should see it log messages like "Starting upstream provider..." and "Broadcasting message...".  
-4. Build your Broker and Client applications in a separate directory.
+2. Run `npm install` inside that directory to install dependencies.  
+3. To start the provider, you have two options:
+   * **Development mode**: Run `npm start` to start the provider using ts-node (runs directly from TypeScript source).
+   * **Production mode**: First run `npm run build` to compile TypeScript, then run `npm run serve` to start the provider from the compiled JavaScript.
+4. You should see it log messages like "Starting upstream provider..." and "Broadcasting message...".  
+5. Build your Broker and Client applications in a separate directory.
 
 ## **Deliverables**
 
