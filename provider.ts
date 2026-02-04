@@ -6,7 +6,7 @@ const PORT = 9001;
 // --- Configuration ---
 const MESSAGE_INTERVAL_MS = 250; // How often to send a new message
 const DUPLICATE_CHANCE = 0.1; // 10% chance to send a duplicate
-const DROP_CLIENT_INTERVAL_MS = 30000; // How often to randomly drop a client
+const DROP_CLIENT_INTERVAL_MS = 60000; // How often to randomly drop a client
 const DROP_CLIENT_JITTER_MS = 10000; // Randomness for the drop interval
 
 // --- Types ---
