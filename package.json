@@ -5,6 +5,7 @@
     "main": "dist/provider.js",
     "scripts": {
         "start": "ts-node provider.ts",
+        "start:unreliable": "ENABLE_DROPS=true ts-node provider.ts",
         "build": "tsc",
         "serve": "node dist/provider.js"
     },

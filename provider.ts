@@ -8,6 +8,7 @@ const MESSAGE_INTERVAL_MS = 250; // How often to send a new message
 const DUPLICATE_CHANCE = 0.1; // 10% chance to send a duplicate
 const DROP_CLIENT_INTERVAL_MS = 60000; // How often to randomly drop a client
 const DROP_CLIENT_JITTER_MS = 10000; // Randomness for the drop interval
+const ENABLE_DROPS = process.env.ENABLE_DROPS === 'true'; // Enable/disable random client drops
 
 // --- Types ---
 interface Message {
@@ -113,7 +114,9 @@ server.on('connection', (ws) => {
 
 // --- Start Services ---
 
-console.log(`Starting unreliable WebSocket provider on ws://localhost:${PORT}`);
+console.log(`Starting WebSocket provider on ws://localhost:${PORT}`);
+console.log(`Mode: ${ENABLE_DROPS ? 'UNRELIABLE (with random drops)' : 'STABLE (no drops)'}`);
+console.log(`Duplicate chance: ${DUPLICATE_CHANCE * 100}%`);
 
 // Start broadcasting messages
 setInterval(() => {
@@ -121,5 +124,10 @@ setInterval(() => {
     broadcast(message);
 }, MESSAGE_INTERVAL_MS);
 
-// Start the random client-dropping service
-scheduleNextClientDrop();
+// Start the random client-dropping service (only if enabled)
+if (ENABLE_DROPS) {
+    console.log(`Random client drops enabled (every ~${DROP_CLIENT_INTERVAL_MS / 1000}s)`);
+    scheduleNextClientDrop();
+} else {
+    console.log('Random client drops disabled');
+}
